@@ -19,6 +19,30 @@ document.addEventListener("DOMContentLoaded", () => {
     } else {
       localStorage.setItem("theme", "light");
       darkModeBtn.textContent = "Modo oscuro";
-    }
-  });
+      document.addEventListener("DOMContentLoaded", () => {
+  const adminLink = document.getElementById("adminLink");
+
+  if (!adminLink) return;
+
+  const isLogged = localStorage.getItem("adminLogged");
+
+  if (isLogged === "true") {
+    adminLink.textContent = "Panel Admin";
+    adminLink.href = "admin.html";
+    adminLink.classList.add("admin-active");
+  }
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  const adminLink = document.getElementById("adminLink");
+
+  if (!adminLink) return;
+
+  const isLogged = localStorage.getItem("adminLogged");
+
+  if (isLogged === "true") {
+    adminLink.textContent = "Panel Admin";
+    adminLink.href = "admin.html";
+    adminLink.classList.add("admin-active");
+  }
 });
