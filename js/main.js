@@ -45,4 +45,19 @@ document.addEventListener("DOMContentLoaded", () => {
     adminLink.href = "admin.html";
     adminLink.classList.add("admin-active");
   }
+  document.addEventListener("DOMContentLoaded", () => {
+  const adminLink = document.getElementById("adminLink");
+
+  if (!adminLink) return;
+
+  const isLogged = localStorage.getItem("adminLogged");
+  const adminUser = localStorage.getItem("adminUser");
+
+  if (isLogged === "true" && adminUser) {
+    const user = JSON.parse(adminUser);
+
+    adminLink.textContent = `Admin: ${user.firstName}`;
+    adminLink.href = "admin.html";
+    adminLink.classList.add("admin-active");
+  }
 });
