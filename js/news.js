@@ -62,6 +62,11 @@ function renderNews(containerId, isAdmin = false) {
   container.innerHTML = "";
 
   const news = getNews();
+  const newsCount = document.getElementById("newsCount");
+
+if (newsCount) {
+  newsCount.textContent = `Cantidad de noticias: ${news.length}`;
+}
 
   news.forEach((item) => {
     const article = document.createElement("article");
