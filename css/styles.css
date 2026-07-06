@@ -681,3 +681,22 @@ body.dark-mode .group-card li {
   color: #6b7280;
   font-weight: 700;
 }
+#adminLink.admin-active {
+  background-color: #16a34a;
+  color: white;
+}
+
+#logoutHomeBtn {
+  display: none;
+  background-color: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#logoutHomeBtn:hover {
+  background-color: #dc2626;
+}
