@@ -676,3 +676,8 @@ body.dark-mode .group-card li {
 #adminLink.admin-active:hover {
   background-color: #15803d;
 }
+.news-count {
+  margin-bottom: 18px;
+  color: #6b7280;
+  font-weight: 700;
+}
