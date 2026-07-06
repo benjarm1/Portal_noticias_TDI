@@ -657,3 +657,22 @@ body.dark-mode .group-card li {
   font-weight: 700 !important;
   cursor: pointer !important;
 }
+#adminLink {
+  background-color: #f59e0b;
+  color: white;
+  border-radius: 22px;
+  padding: 10px 16px;
+}
+
+#adminLink:hover {
+  background-color: #d97706;
+}
+
+#adminLink.admin-active {
+  background-color: #16a34a;
+  color: white;
+}
+
+#adminLink.admin-active:hover {
+  background-color: #15803d;
+}
