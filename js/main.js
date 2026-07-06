@@ -61,3 +61,23 @@ document.addEventListener("DOMContentLoaded", () => {
     adminLink.classList.add("admin-active");
   }
 });
+  document.addEventListener("DOMContentLoaded", () => {
+  const logoutHomeBtn = document.getElementById("logoutHomeBtn");
+
+  if (!logoutHomeBtn) return;
+
+  const isLogged = localStorage.getItem("adminLogged");
+
+  if (isLogged === "true") {
+    logoutHomeBtn.style.display = "inline-block";
+  } else {
+    logoutHomeBtn.style.display = "none";
+  }
+
+  logoutHomeBtn.addEventListener("click", () => {
+    localStorage.removeItem("adminLogged");
+    localStorage.removeItem("adminUser");
+
+    window.location.reload();
+  });
+});
