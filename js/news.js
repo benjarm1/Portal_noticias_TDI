@@ -53,6 +53,43 @@ function getNews() {
 function saveNews(news) {
   localStorage.setItem(NEWS_KEY, JSON.stringify(news));
 }
+function setFeaturedNews(id) {
+  localStorage.setItem("featuredNewsId", id);
+
+  renderFeaturedNews();
+  renderNews("adminNewsContainer", true);
+}
+
+function renderFeaturedNews() {
+  const container = document.getElementById("featuredNews");
+
+  if (!container) return;
+
+  const news = getNews();
+
+  if (news.length === 0) {
+    container.innerHTML = `
+      <h2>Mundial 2026</h2>
+      <p>Toda la información del torneo: grupos, estadios, estadísticas, países participantes y noticias.</p>
+    `;
+    return;
+  }
+
+  const featuredId = Number(localStorage.getItem("featuredNewsId"));
+  const featuredNews = news.find((item) => item.id === featuredId) || news[0];
+
+  container.innerHTML = `
+    <div class="featured-card">
+      <img src="${featuredNews.image}" alt="${featuredNews.title}" onerror="this.src='img/copa-mundial.jpg'">
+
+      <div class="featured-content">
+        <span>Noticia destacada</span>
+        <h2>${featuredNews.title}</h2>
+        <p>${featuredNews.description}</p>
+      </div>
+    </div>
+  `;
+}
 
 function renderNews(containerId, isAdmin = false) {
   const container = document.getElementById(containerId);
@@ -87,6 +124,15 @@ if (newsCount) {
 
       deleteButton.addEventListener("click", () => {
         deleteNews(item.id);
+      const featuredButton = document.createElement("button");
+featuredButton.textContent = "Destacar";
+featuredButton.type = "button";
+
+featuredButton.addEventListener("click", () => {
+  setFeaturedNews(item.id);
+});
+
+article.appendChild(featuredButton);
       });
 
       article.appendChild(deleteButton);
@@ -124,4 +170,5 @@ function deleteNews(id) {
 document.addEventListener("DOMContentLoaded", () => {
   renderNews("newsContainer", false);
   renderNews("adminNewsContainer", true);
+  renderFeaturedNews();
 });
