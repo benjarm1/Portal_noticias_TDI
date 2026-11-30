@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/storage.js" defer></script>
   <script src="js/news.js" defer></script>
+  <script src="js/carousel.js" defer></script>
   <script src="js/api.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
@@ -54,6 +55,22 @@
           <span id="precioArs">ARS calculando...</span>
         </div>
       </div>
+    </section>
+
+    <section class="section" id="carousel">
+        <h2>Noticias destacadas</h2>
+
+       <article class="news-card">
+           <img id="carouselImage" alt="Noticia destacada">
+
+           <div class="news-card-content">
+                <h3 id="carouselTitle"></h3>
+               <p id="carouselDescription"></p>
+           </div>
+
+           <button id="prevBtn">Anterior</button>
+           <button id="nextBtn">Siguiente</button>
+       </article>
     </section>
 
     <section id="noticias" class="section">

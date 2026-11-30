@@ -700,3 +700,12 @@ body.dark-mode .group-card li {
 #logoutHomeBtn:hover {
   background-color: #dc2626;
 }
+#carousel {
+    max-width: 800px;
+    margin: 30px auto;
+}
+
+#carouselImage {
+    height: 350px;
+    object-fit: cover;
+}
